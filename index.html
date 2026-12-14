@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Likely exam questions with model answers.">
+<title>Uni Exam</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%233730a3'/><path d='M9 10h14M9 16h14M9 22h8' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>">
+<script>
+  // Set the theme before first paint to avoid a flash.
+  try { document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+  catch { document.documentElement.dataset.theme = 'light'; }
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#top">Uni Exam</a>
+  <input id="search" type="search" placeholder="Search questions and answers" aria-label="Search questions and answers">
+  <button id="toggle-all" type="button">Show all answers</button>
+  <button id="theme" type="button"></button>
+</header>
+<div class="layout" id="top">
+  <nav id="nav" aria-label="Sections"></nav>
+  <main>
+    <p id="status" role="status">Loading questions…</p>
+    <div id="content"></div>
+  </main>
+</div>
+<script src="vendor/marked.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
