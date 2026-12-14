@@ -9,8 +9,8 @@ The markdown file in this folder is the source of truth. The page loads it in th
 ## Markdown conventions
 
 - `## Section` becomes a section and a navigation link.
-- `### Question (5 marks)` becomes a card with a marks badge.
-- `- **Question (5 marks):** answer` becomes a card, if every item in the list follows this form.
+- `### Question (5 marks, most likely)` becomes a card. Each comma-separated item in the brackets becomes a label, and the list must include the marks.
+- Likelihood labels: `most likely`, `strong chance`, `in syllabus`.
 - A table with the headers `Question | Answer` becomes reveal cards.
 
 ## Run locally

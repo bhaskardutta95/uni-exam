@@ -3,7 +3,7 @@ const SOURCE = 'MAKAUT BCA Java (BCAC502) – Predicted questions and model answ
 
 const $ = (id) => document.getElementById(id);
 const content = $('content');
-const MARKS = /^(.*?)\s*\(([^()]*\bmarks?\b[^()]*)\)\s*[:.]?\s*(.*)$/s;
+const MARKS = /^(.*?)\s*\(([^()]*\bmarks?\b[^()]*)\)$/s;
 
 function el(tag, props = {}, ...children) {
   const node = Object.assign(document.createElement(tag), props);
@@ -11,13 +11,16 @@ function el(tag, props = {}, ...children) {
   return node;
 }
 
-function card(title, marks, answer, className = '') {
+function card(title, labels, answer, className = '') {
   const summary = el('summary', {}, el('h3', {}, ...[title].flat()));
-  if (marks) summary.append(el('span', { className: 'marks', textContent: marks }));
+  if (labels.length) {
+    summary.append(el('span', { className: 'badges' }, ...labels.map((text) =>
+      el('span', { className: `badge ${text.replace(/\W+/g, '-')}`, textContent: text }))));
+  }
   return el('details', { className: `item ${className}` }, summary, el('div', { className: 'answer' }, ...answer));
 }
 
-// "### Question (5 marks)" and everything below it becomes one card.
+// "### Question (5 marks, most likely)" and everything below it becomes one card.
 function cardFromHeading(h3) {
   const answer = [];
   while (h3.nextElementSibling && h3.nextElementSibling.tagName !== 'H3') {
@@ -25,23 +28,7 @@ function cardFromHeading(h3) {
     h3.nextElementSibling.remove();
   }
   const m = h3.textContent.match(MARKS);
-  h3.replaceWith(card(m ? m[1] : [...h3.childNodes], m?.[2], answer));
-}
-
-// "- **Question (5 marks):** answer" list items become cards too.
-function cardsFromList(ul) {
-  const parsed = [...ul.children].map((li) => {
-    const strong = li.firstElementChild;
-    return strong?.tagName === 'STRONG' && li.firstChild === strong && { li, strong, m: strong.textContent.match(MARKS) };
-  });
-  if (!parsed.every((p) => p && p.m)) return;
-  ul.replaceWith(...parsed.map(({ li, strong, m }) => {
-    strong.remove();
-    const body = el('p');
-    if (m[3]) body.append(el('strong', { textContent: m[3] }));
-    body.append(...li.childNodes);
-    return card(m[1], m[2], [body]);
-  }));
+  h3.replaceWith(card(m ? m[1] : [...h3.childNodes], m ? m[2].split(/,\s*/) : [], answer));
 }
 
 // A "Question | Answer" table becomes a set of reveal cards.
@@ -54,7 +41,7 @@ function tableToFacts(table) {
     return;
   }
   table.replaceWith(...[...table.tBodies[0].rows].map((row) =>
-    card([...row.cells[0].childNodes], '', [el('div', {}, ...row.cells[1].childNodes)], 'fact')));
+    card([...row.cells[0].childNodes], [], [el('div', {}, ...row.cells[1].childNodes)], 'fact')));
 }
 
 function highlightJava(code) {
@@ -83,7 +70,6 @@ function render(markdown) {
   });
 
   content.querySelectorAll('code.language-java').forEach(highlightJava);
-  content.querySelectorAll('section > ul').forEach(cardsFromList);
   content.querySelectorAll('section > h3').forEach(cardFromHeading);
   content.querySelectorAll('table').forEach(tableToFacts);
 }
