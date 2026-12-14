@@ -272,50 +272,88 @@ Answer 3 of 5 in the exam. Each question is usually split into parts (7+8 or 5+5
 // ========== 1. METHOD OVERLOADING ==========
 // Same class, same method name, DIFFERENT parameters
 
-class Calc {
-    // add() with two int values
-    int add(int a, int b) {
-        return a + b;
+class GPay {
+    // pay() using a UPI ID
+    void pay(String upiId, double amount) {
+        System.out.println("Paid Rs." + amount + " to UPI ID " + upiId);
     }
 
-    // add() again, but with two double values -> OVERLOADED
-    double add(double a, double b) {
-        return a + b;
+    // pay() using a phone number -> OVERLOADED (different type)
+    void pay(long phoneNumber, double amount) {
+        System.out.println("Paid Rs." + amount + " to phone " + phoneNumber);
+    }
+
+    // pay() using a QR code and a note -> OVERLOADED (one more parameter)
+    void pay(String qrCode, double amount, String note) {
+        System.out.println("Paid Rs." + amount + " via QR " + qrCode + " | Note: " + note);
     }
 }
 
 // ========== 2. METHOD OVERRIDING ==========
-// Parent and child class, same method name, SAME parameters
+// Parent and child classes, same method name, SAME parameters
 
-class Animal {
+class PaymentMethod {
     // parent version
-    void sound() {
-        System.out.println("Animal");
+    void processPayment(double amount) {
+        System.out.println("Processing payment of Rs." + amount);
     }
 }
 
-class Dog extends Animal {
+class UpiPayment extends PaymentMethod {
     // child version replaces the parent version -> OVERRIDDEN
     @Override
-    void sound() {
-        System.out.println("Dog barks");
+    void processPayment(double amount) {
+        System.out.println("UPI: Enter UPI PIN, Rs." + amount + " debited from bank");
+    }
+}
+
+class CardPayment extends PaymentMethod {
+    // OVERRIDDEN again, for card
+    @Override
+    void processPayment(double amount) {
+        System.out.println("Card: OTP verified, Rs." + amount + " charged to card");
+    }
+}
+
+class WalletPayment extends PaymentMethod {
+    // OVERRIDDEN again, for wallet
+    @Override
+    void processPayment(double amount) {
+        System.out.println("Wallet: Rs." + amount + " deducted from wallet balance");
     }
 }
 
 // ========== TESTING BOTH ==========
 
-public class Main {
+public class GPayDemo {
     public static void main(String[] args) {
-        // Overloading: compiler picks add() by the argument types
-        Calc c = new Calc();
-        System.out.println(c.add(2, 3));      // int version, prints 5
-        System.out.println(c.add(2.5, 3.5));  // double version, prints 6.0
+        // Overloading: compiler picks pay() by the arguments
+        GPay g = new GPay();
+        g.pay("bhaskar@okaxis", 500);  // UPI ID
+        g.pay(9876543210L, 250);       // phone number
+        g.pay("QR123", 120, "Chai");   // QR code + note
 
-        // Overriding: JVM picks sound() by the actual object (Dog)
-        Animal a = new Dog();
-        a.sound();                            // prints Dog barks
+        // Overriding: JVM picks processPayment() by the actual object
+        PaymentMethod p;
+
+        p = new UpiPayment();
+        p.processPayment(500);         // UPI version
+
+        p = new CardPayment();
+        p.processPayment(1500);        // Card version
+
+        p = new WalletPayment();
+        p.processPayment(99);          // Wallet version
     }
 }
+
+// ========== OUTPUT ==========
+// Paid Rs.500.0 to UPI ID bhaskar@okaxis
+// Paid Rs.250.0 to phone 9876543210
+// Paid Rs.120.0 via QR QR123 | Note: Chai
+// UPI: Enter UPI PIN, Rs.500.0 debited from bank
+// Card: OTP verified, Rs.1500.0 charged to card
+// Wallet: Rs.99.0 deducted from wallet balance
 ```
 
 ### Abstract class vs interface, Shape/area() program (5–7 marks, most likely)
