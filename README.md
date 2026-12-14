@@ -10,7 +10,7 @@ The markdown file in this folder is the source of truth. The page loads it in th
 
 - `## Section` becomes a section and a navigation link.
 - `### Question (5 marks, most likely)` becomes a card. Each comma-separated item in the brackets becomes a label, and the list must include the marks.
-- Likelihood labels: `most likely`, `strong chance`, `in syllabus`.
+- Likelihood labels: `most likely`, `strong chance`, `in syllabus`. These drive the filter buttons; questions without one appear under "Others".
 - A table with the headers `Question | Answer` becomes reveal cards.
 
 ## Run locally
