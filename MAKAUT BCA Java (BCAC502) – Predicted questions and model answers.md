@@ -27,11 +27,30 @@ Dec 14, 2026 · @Bhaskar
 - final, static and private methods cannot be overridden; visibility cannot be reduced.
 
 ```java
-class Calc { int add(int a, int b) { return a + b; }
-             double add(double a, double b) { return a + b; } }
-class Animal { void sound() { System.out.println("Animal"); } }
-class Dog extends Animal { void sound() { System.out.println("Dog barks"); } }
-// Animal a = new Dog(); a.sound();  -> Dog barks
+class Calc {
+    int add(int a, int b) {
+        return a + b;
+    }
+
+    double add(double a, double b) {
+        return a + b;
+    }
+}
+
+class Animal {
+    void sound() {
+        System.out.println("Animal");
+    }
+}
+
+class Dog extends Animal {
+    void sound() {
+        System.out.println("Dog barks");
+    }
+}
+
+// Animal a = new Dog();
+// a.sound();  -> Dog barks
 ```
 
 ### 2. Exception handling, throw vs throws, custom exception (5 marks)
@@ -43,11 +62,23 @@ class Dog extends Animal { void sound() { System.out.println("Dog barks"); } }
 
 ```java
 class InvalidAgeException extends Exception {
-    InvalidAgeException(String m) { super(m); } }
+    InvalidAgeException(String m) {
+        super(m);
+    }
+}
+
 static void check(int age) throws InvalidAgeException {
-    if (age < 0) throw new InvalidAgeException("Negative age"); }
-// try { check(-5); } catch (InvalidAgeException e) { System.out.println(e.getMessage()); }
-// finally { System.out.println("Done"); }
+    if (age < 0)
+        throw new InvalidAgeException("Negative age");
+}
+
+// try {
+//     check(-5);
+// } catch (InvalidAgeException e) {
+//     System.out.println(e.getMessage());
+// } finally {
+//     System.out.println("Done");
+// }
 ```
 
 ### 3. Abstract class vs interface, Shape/area() program (5–7 marks)
@@ -57,9 +88,25 @@ static void check(int age) throws InvalidAgeException {
 - **Abstraction** hides how; **encapsulation** hides data (private fields with getters and setters).
 
 ```java
-abstract class Shape { abstract double area(); }
-class Rectangle extends Shape { double l = 4, b = 5; double area() { return l * b; } }
-class Circle extends Shape { double r = 3; double area() { return Math.PI * r * r; } }
+abstract class Shape {
+    abstract double area();
+}
+
+class Rectangle extends Shape {
+    double l = 4, b = 5;
+
+    double area() {
+        return l * b;
+    }
+}
+
+class Circle extends Shape {
+    double r = 3;
+
+    double area() {
+        return Math.PI * r * r;
+    }
+}
 ```
 
 ### 4. Multithreading, two threads program, synchronization (5–8 marks)
@@ -69,9 +116,22 @@ class Circle extends Shape { double r = 3; double area() { return Math.PI * r * 
 - `synchronized` lets one thread at a time use shared code; `wait()`, `notify()`, `notifyAll()` let threads talk to each other.
 
 ```java
-class T1 extends Thread { public void run() { for (int i = 1; i <= 5; i++) System.out.println(i); } }
-class T2 implements Runnable { public void run() { for (char c = 'A'; c <= 'E'; c++) System.out.println(c); } }
-// new T1().start(); new Thread(new T2()).start();
+class T1 extends Thread {
+    public void run() {
+        for (int i = 1; i <= 5; i++)
+            System.out.println(i);
+    }
+}
+
+class T2 implements Runnable {
+    public void run() {
+        for (char c = 'A'; c <= 'E'; c++)
+            System.out.println(c);
+    }
+}
+
+// new T1().start();
+// new Thread(new T2()).start();
 ```
 
 ### 5. Inheritance, super, multiple inheritance via interfaces (5–15 marks)
@@ -80,10 +140,34 @@ class T2 implements Runnable { public void run() { for (char c = 'A'; c <= 'E'; 
 - `super()` calls the parent's constructor (first line); constructors run parent first, then child.
 
 ```java
-class A { A() { System.out.println("A"); } }
-class B extends A { B() { super(); System.out.println("B"); } }
-interface P { void print(); }  interface S { void show(); }
-class Doc implements P, S { public void print() {} public void show() {} }
+class A {
+    A() {
+        System.out.println("A");
+    }
+}
+
+class B extends A {
+    B() {
+        super();
+        System.out.println("B");
+    }
+}
+
+interface P {
+    void print();
+}
+
+interface S {
+    void show();
+}
+
+class Doc implements P, S {
+    public void print() {
+    }
+
+    public void show() {
+    }
+}
 ```
 
 ### 6. Java features, JVM and platform independence, Java vs C/C++ (5–8 marks)
@@ -100,9 +184,19 @@ class Doc implements P, S { public void print() {} public void show() {} }
 - Java is not purely OOP because it has primitive types and static members.
 
 ```java
-class Student { int roll; String name;
-    Student(int r, String n) { roll = r; name = n; }
-    void display() { System.out.println(roll + " " + name); } }
+class Student {
+    int roll;
+    String name;
+
+    Student(int r, String n) {
+        roll = r;
+        name = n;
+    }
+
+    void display() {
+        System.out.println(roll + " " + name);
+    }
+}
 ```
 
 ## Tier 2: strong chance
@@ -116,8 +210,13 @@ class Student { int roll; String name;
 
 ```java
 int[] a = {42, 7, 19, 3};
-Arrays.sort(a);                                   // [3, 7, 19, 42]
-System.out.println(Arrays.binarySearch(a, 19));   // 2
+
+Arrays.sort(a);
+// [3, 7, 19, 42]
+
+System.out.println(Arrays.binarySearch(a, 19));
+// 2
+
 StringBuilder sb = new StringBuilder("Java");
 sb.append(" 17").reverse();
 ```
@@ -130,11 +229,14 @@ sb.append(" 17").reverse();
 
 ```java
 FileWriter fw = new FileWriter("output.txt");
-for (int i = 1; i <= 5; i++) fw.write(sc.nextLine() + "\n");
+for (int i = 1; i <= 5; i++)
+    fw.write(sc.nextLine() + "\n");
 fw.close();
+
 BufferedReader br = new BufferedReader(new FileReader("output.txt"));
 String line;
-while ((line = br.readLine()) != null) System.out.println(line);
+while ((line = br.readLine()) != null)
+    System.out.println(line);
 br.close();
 ```
 
@@ -142,29 +244,42 @@ br.close();
 
 ```java
 import java.util.Scanner;
+
 public class ShortPrograms {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
         // 1. Fibonacci series up to n terms
         int n = sc.nextInt(), a = 0, b = 1;
-        for (int i = 1; i <= n; i++) { System.out.print(a + " "); int c = a + b; a = b; b = c; }
+        for (int i = 1; i <= n; i++) {
+            System.out.print(a + " ");
+            int c = a + b;
+            a = b;
+            b = c;
+        }
         System.out.println();
 
         // 2. Armstrong number (e.g. 153 = 1^3 + 5^3 + 3^3)
         int num = sc.nextInt(), t = num, sum = 0, digits = String.valueOf(num).length();
-        while (t > 0) { sum += Math.pow(t % 10, digits); t /= 10; }
+        while (t > 0) {
+            sum += Math.pow(t % 10, digits);
+            t /= 10;
+        }
         System.out.println(num + (sum == num ? " is" : " is not") + " an Armstrong number");
 
         // 3. Perfect number (e.g. 28 = 1 + 2 + 4 + 7 + 14)
         int p = sc.nextInt(), s = 0;
-        for (int i = 1; i < p; i++) if (p % i == 0) s += i;
+        for (int i = 1; i < p; i++)
+            if (p % i == 0)
+                s += i;
         System.out.println(p + (s == p ? " is" : " is not") + " a perfect number");
 
         // 4. Leap year using if-else
         int y = sc.nextInt();
-        if ((y % 4 == 0 && y % 100 != 0) || y % 400 == 0) System.out.println(y + " is a leap year");
-        else System.out.println(y + " is not a leap year");
+        if ((y % 4 == 0 && y % 100 != 0) || y % 400 == 0)
+            System.out.println(y + " is a leap year");
+        else
+            System.out.println(y + " is not a leap year");
 
         // 5. Area of a circle using the Math class
         double r = sc.nextDouble();
@@ -177,8 +292,16 @@ public class ShortPrograms {
 
 ```java
 int x = 5, y = 9, temp;
-temp = x; x = y; y = temp;     // using a third variable
-x = x + y; y = x - y; x = x - y; // without a third variable
+
+// using a third variable
+temp = x;
+x = y;
+y = temp;
+
+// without a third variable
+x = x + y;
+y = x - y;
+x = x - y;
 ```
 
 ## Group A: 1-mark quick facts
