@@ -272,6 +272,58 @@ Answer 3 of 5 in the exam. Each question is usually split into parts (7+8 or 5+5
 // ========== 1. METHOD OVERLOADING ==========
 // Same class, same method name, DIFFERENT parameters
 
+class Calc {
+    // add() with two int values
+    int add(int a, int b) {
+        return a + b;
+    }
+
+    // add() again, but with two double values -> OVERLOADED
+    double add(double a, double b) {
+        return a + b;
+    }
+}
+
+// ========== 2. METHOD OVERRIDING ==========
+// Parent and child class, same method name, SAME parameters
+
+class Animal {
+    // parent version
+    void sound() {
+        System.out.println("Animal");
+    }
+}
+
+class Dog extends Animal {
+    // child version replaces the parent version -> OVERRIDDEN
+    @Override
+    void sound() {
+        System.out.println("Dog barks");
+    }
+}
+
+// ========== TESTING BOTH ==========
+
+public class Main {
+    public static void main(String[] args) {
+        // Overloading: compiler picks add() by the argument types
+        Calc c = new Calc();
+        System.out.println(c.add(2, 3));      // int version, prints 5
+        System.out.println(c.add(2.5, 3.5));  // double version, prints 6.0
+
+        // Overriding: JVM picks sound() by the actual object (Dog)
+        Animal a = new Dog();
+        a.sound();                            // prints Dog barks
+    }
+}
+```
+
+#### gpay example
+
+```java
+// ========== 1. METHOD OVERLOADING ==========
+// Same class, same method name, DIFFERENT parameters
+
 class GPay {
     // pay() using a UPI ID
     void pay(String upiId, double amount) {

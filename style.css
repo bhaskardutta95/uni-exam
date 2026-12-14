@@ -60,7 +60,7 @@ summary { display: flex; align-items: center; gap: .8rem; padding: .85rem 1rem; 
 summary::-webkit-details-marker { display: none; }
 summary::after { content: "+"; color: var(--muted); font-size: 1.3rem; line-height: 1; width: 1rem; text-align: center; }
 details[open] > summary::after { content: "\2212"; }
-summary:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
+summary:hover :is(h3, h4) { text-decoration: underline; text-underline-offset: 3px; }
 summary h3 { flex: 1; min-width: 0; }
 .badges { flex: none; display: flex; gap: .4rem; }
 .badge { background: var(--badge-bg); color: var(--subheading); border: 1px solid transparent; border-radius: 99px; padding: .05rem .65rem; font-size: .82rem; font-weight: 600; white-space: nowrap; }
@@ -70,6 +70,9 @@ summary h3 { flex: 1; min-width: 0; }
 .answer { padding: 0 1rem .9rem; }
 .answer > :first-child { margin-top: 0; }
 .answer > :last-child { margin-bottom: 0; }
+.window { background: var(--bg); margin: 1rem 0 0; }
+.window summary { padding: .65rem 1rem; }
+h4 { flex: 1; min-width: 0; margin: 0; color: var(--term); font-size: 1rem; line-height: 1.4; font-weight: 650; }
 .fact { margin: .4rem 0; }
 .fact summary { padding: .6rem 1rem; }
 .fact h3 { font-size: 1rem; font-weight: 550; }

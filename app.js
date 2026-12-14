@@ -26,6 +26,16 @@ function card(title, labels, answer, className = '') {
   return item;
 }
 
+// "#### Title" inside an answer becomes its own collapsible window within the card.
+function windowFromHeading(h4) {
+  const body = el('div', { className: 'answer' });
+  while (h4.nextElementSibling && !/^H[34]$/.test(h4.nextElementSibling.tagName)) body.append(h4.nextElementSibling);
+  const summary = el('summary');
+  const box = el('details', { className: 'window' }, summary, body);
+  h4.replaceWith(box);
+  summary.append(h4);
+}
+
 // "### Question (5 marks, most likely)" and everything below it becomes one card.
 function cardFromHeading(h3) {
   const answer = [];
@@ -76,6 +86,7 @@ function render(markdown) {
   });
 
   content.querySelectorAll('code.language-java').forEach(highlightJava);
+  content.querySelectorAll('section > h4').forEach(windowFromHeading);
   content.querySelectorAll('section > h3').forEach(cardFromHeading);
   content.querySelectorAll('table').forEach(tableToFacts);
 }
@@ -154,7 +165,7 @@ $('search').addEventListener('input', update);
 $('toggle-all').addEventListener('click', () => {
   const visible = items().filter((d) => !d.hidden);
   const open = !visible.every((d) => d.open);
-  visible.forEach((d) => { d.open = open; });
+  visible.forEach((d) => [d, ...d.querySelectorAll('details')].forEach((x) => { x.open = open; }));
   syncToggle();
 });
 content.addEventListener('toggle', syncToggle, true);
