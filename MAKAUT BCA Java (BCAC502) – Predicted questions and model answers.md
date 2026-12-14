@@ -54,24 +54,36 @@ Answer 3 of 5 in the exam. Group C topics marked from 5 marks can also come up h
 - final = keyword, finally = block, finalize() = called by the garbage collector.
 
 ```java
+// ========== 1. CUSTOM EXCEPTION ==========
+// Extends Exception, so it is a CHECKED exception
+
 class InvalidAgeException extends Exception {
     InvalidAgeException(String m) {
-        super(m);
+        super(m);  // pass the message to the parent class
     }
 }
 
-static void check(int age) throws InvalidAgeException {
-    if (age < 0)
-        throw new InvalidAgeException("Negative age");
-}
+public class Main {
 
-// try {
-//     check(-5);
-// } catch (InvalidAgeException e) {
-//     System.out.println(e.getMessage());
-// } finally {
-//     System.out.println("Done");
-// }
+    // ========== 2. THROWS and THROW ==========
+    // throws -> in the method signature, warns the caller
+    static void check(int age) throws InvalidAgeException {
+        if (age < 0)
+            // throw -> inside the method, actually throws it
+            throw new InvalidAgeException("Negative age");
+    }
+
+    // ========== 3. TRY, CATCH, FINALLY ==========
+    public static void main(String[] args) {
+        try {
+            check(-5);                           // risky code
+        } catch (InvalidAgeException e) {
+            System.out.println(e.getMessage());  // prints Negative age
+        } finally {
+            System.out.println("Done");          // always runs, prints Done
+        }
+    }
+}
 ```
 
 ### OOP concepts, procedural vs OOP, Student class program (5 marks, most likely)
@@ -81,17 +93,36 @@ static void check(int age) throws InvalidAgeException {
 - Java is not purely OOP because it has primitive types and static members.
 
 ```java
+// ========== 1. CLASS ==========
+// A class is a blueprint: data + methods in one unit
+
 class Student {
+    // Data members (fields)
     int roll;
     String name;
 
+    // Constructor: runs when an object is created
     Student(int r, String n) {
         roll = r;
         name = n;
     }
 
+    // Method: shows the data of one student
     void display() {
         System.out.println(roll + " " + name);
+    }
+}
+
+// ========== 2. OBJECTS ==========
+// Each object has its own copy of roll and name
+
+public class Main {
+    public static void main(String[] args) {
+        Student s1 = new Student(1, "Amit");
+        Student s2 = new Student(2, "Riya");
+
+        s1.display();  // prints 1 Amit
+        s2.display();  // prints 2 Riya
     }
 }
 ```
@@ -109,16 +140,29 @@ int is 4 bytes, long 8, char 2, double 8. Bitwise: `5 & 3 = 1`, `5 | 3 = 7`, `5 
 Write with FileWriter, read back with BufferedReader + FileReader; byte streams (FileInputStream) vs character streams (FileReader).
 
 ```java
-FileWriter fw = new FileWriter("output.txt");
-for (int i = 1; i <= 5; i++)
-    fw.write(sc.nextLine() + "\n");
-fw.close();
+import java.io.*;
+import java.util.Scanner;
 
-BufferedReader br = new BufferedReader(new FileReader("output.txt"));
-String line;
-while ((line = br.readLine()) != null)
-    System.out.println(line);
-br.close();
+public class Main {
+    public static void main(String[] args) throws IOException {
+        Scanner sc = new Scanner(System.in);
+
+        // ========== 1. WRITE TO THE FILE ==========
+        // FileWriter creates output.txt, or overwrites it
+        FileWriter fw = new FileWriter("output.txt");
+        for (int i = 1; i <= 5; i++)
+            fw.write(sc.nextLine() + "\n");  // save 5 lines typed by the user
+        fw.close();                          // close, or data may not be saved
+
+        // ========== 2. READ FROM THE FILE ==========
+        // BufferedReader reads one full line at a time
+        BufferedReader br = new BufferedReader(new FileReader("output.txt"));
+        String line;
+        while ((line = br.readLine()) != null)  // null means end of file
+            System.out.println(line);
+        br.close();
+    }
+}
 ```
 
 ### Serialization (1–5 marks, in syllabus)
@@ -140,39 +184,49 @@ public class ShortPrograms {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        // 1. Fibonacci series up to n terms
+        // ========== 1. FIBONACCI SERIES ==========
+        // Each term is the sum of the previous two
+        // Input 5 -> prints 0 1 1 2 3
         int n = sc.nextInt(), a = 0, b = 1;
         for (int i = 1; i <= n; i++) {
             System.out.print(a + " ");
-            int c = a + b;
-            a = b;
+            int c = a + b;  // next term
+            a = b;          // move both values one step ahead
             b = c;
         }
         System.out.println();
 
-        // 2. Armstrong number (e.g. 153 = 1^3 + 5^3 + 3^3)
+        // ========== 2. ARMSTRONG NUMBER ==========
+        // Sum of (each digit ^ number of digits) = the number
+        // Input 153 -> 1^3 + 5^3 + 3^3 = 153, so it is Armstrong
         int num = sc.nextInt(), t = num, sum = 0, digits = String.valueOf(num).length();
         while (t > 0) {
-            sum += Math.pow(t % 10, digits);
-            t /= 10;
+            sum += Math.pow(t % 10, digits);  // t % 10 gives the last digit
+            t /= 10;                          // remove the last digit
         }
         System.out.println(num + (sum == num ? " is" : " is not") + " an Armstrong number");
 
-        // 3. Perfect number (e.g. 28 = 1 + 2 + 4 + 7 + 14)
+        // ========== 3. PERFECT NUMBER ==========
+        // Sum of its divisors (except itself) = the number
+        // Input 28 -> 1 + 2 + 4 + 7 + 14 = 28, so it is perfect
         int p = sc.nextInt(), s = 0;
         for (int i = 1; i < p; i++)
-            if (p % i == 0)
+            if (p % i == 0)  // i divides p exactly
                 s += i;
         System.out.println(p + (s == p ? " is" : " is not") + " a perfect number");
 
-        // 4. Leap year using if-else
+        // ========== 4. LEAP YEAR ==========
+        // Divisible by 4 but not by 100, OR divisible by 400
+        // Input 2024 -> leap year, input 1900 -> not a leap year
         int y = sc.nextInt();
         if ((y % 4 == 0 && y % 100 != 0) || y % 400 == 0)
             System.out.println(y + " is a leap year");
         else
             System.out.println(y + " is not a leap year");
 
-        // 5. Area of a circle using the Math class
+        // ========== 5. AREA OF A CIRCLE ==========
+        // Area = PI * r * r, using the Math class
+        // Input 3 -> prints Area = 28.27 (approx.)
         double r = sc.nextDouble();
         System.out.println("Area = " + Math.PI * Math.pow(r, 2));
     }
@@ -184,17 +238,24 @@ public class ShortPrograms {
 With and without a third variable:
 
 ```java
-int x = 5, y = 9, temp;
+public class Main {
+    public static void main(String[] args) {
+        int x = 5, y = 9, temp;
 
-// using a third variable
-temp = x;
-x = y;
-y = temp;
+        // ========== 1. USING A THIRD VARIABLE ==========
+        temp = x;  // temp = 5 (keep x safe)
+        x = y;     // x = 9
+        y = temp;  // y = 5
+        System.out.println(x + " " + y);  // prints 9 5
 
-// without a third variable
-x = x + y;
-y = x - y;
-x = x - y;
+        // ========== 2. WITHOUT A THIRD VARIABLE ==========
+        // Now x = 9 and y = 5, so this swaps them back
+        x = x + y;  // x = 14 (the sum)
+        y = x - y;  // y = 14 - 5 = 9
+        x = x - y;  // x = 14 - 9 = 5
+        System.out.println(x + " " + y);  // prints 5 9
+    }
+}
 ```
 
 ## Group C: 15-mark questions
@@ -264,23 +325,60 @@ public class Main {
 - **Abstraction** hides how; **encapsulation** hides data (private fields with getters and setters).
 
 ```java
+// ========== 1. ABSTRACT CLASS ==========
+// Cannot create an object of it: new Shape() is an error
+
 abstract class Shape {
-    abstract double area();
+    abstract double area();  // abstract method: no body
 }
+
+// Each child class MUST give its own body for area()
 
 class Rectangle extends Shape {
     double l = 4, b = 5;
 
+    @Override
     double area() {
-        return l * b;
+        return l * b;  // length * breadth
     }
 }
 
 class Circle extends Shape {
     double r = 3;
 
+    @Override
     double area() {
-        return Math.PI * r * r;
+        return Math.PI * r * r;  // PI * r * r
+    }
+}
+
+// ========== 2. INTERFACE ==========
+// Same idea, but uses "implements" and the method is public
+
+interface HasArea {
+    double area();  // public and abstract by default
+}
+
+class Square implements HasArea {
+    double side = 2;
+
+    @Override
+    public double area() {
+        return side * side;
+    }
+}
+
+// ========== TESTING BOTH ==========
+
+public class Main {
+    public static void main(String[] args) {
+        Shape s1 = new Rectangle();
+        Shape s2 = new Circle();
+        HasArea s3 = new Square();
+
+        System.out.println(s1.area());  // prints 20.0
+        System.out.println(s2.area());  // prints 28.27 (approx.)
+        System.out.println(s3.area());  // prints 4.0
     }
 }
 ```
@@ -292,22 +390,41 @@ class Circle extends Shape {
 - `synchronized` lets one thread at a time use shared code; `wait()`, `notify()`, `notifyAll()` let threads talk to each other.
 
 ```java
+// ========== WAY 1: EXTEND THE THREAD CLASS ==========
+
 class T1 extends Thread {
+    // run() holds the work of this thread: print 1 to 5
     public void run() {
         for (int i = 1; i <= 5; i++)
             System.out.println(i);
     }
 }
 
+// ========== WAY 2: IMPLEMENT RUNNABLE ==========
+// Better when the class already extends another class
+
 class T2 implements Runnable {
+    // work of this thread: print A to E
     public void run() {
         for (char c = 'A'; c <= 'E'; c++)
             System.out.println(c);
     }
 }
 
-// new T1().start();
-// new Thread(new T2()).start();
+// ========== STARTING BOTH THREADS ==========
+
+public class Main {
+    public static void main(String[] args) {
+        // Way 1: call start() directly
+        new T1().start();
+
+        // Way 2: put the Runnable inside a Thread, then start()
+        new Thread(new T2()).start();
+
+        // Both run together, so numbers and letters can mix
+        // in a different order each time
+    }
+}
 ```
 
 ### Inheritance, super, multiple inheritance via interfaces (5–15 marks, most likely)
@@ -316,6 +433,9 @@ class T2 implements Runnable {
 - `super()` calls the parent's constructor (first line); constructors run parent first, then child.
 
 ```java
+// ========== 1. SINGLE INHERITANCE and super() ==========
+// Child class B extends parent class A
+
 class A {
     A() {
         System.out.println("A");
@@ -324,10 +444,14 @@ class A {
 
 class B extends A {
     B() {
-        super();
+        super();  // calls the parent constructor, must be first
         System.out.println("B");
     }
 }
+
+// ========== 2. MULTIPLE INHERITANCE ==========
+// A class cannot extend two classes,
+// but it can implement two interfaces
 
 interface P {
     void print();
@@ -338,10 +462,26 @@ interface S {
 }
 
 class Doc implements P, S {
+    // body for the method of interface P
     public void print() {
+        System.out.println("Printing");
     }
 
+    // body for the method of interface S
     public void show() {
+        System.out.println("Showing");
+    }
+}
+
+// ========== TESTING BOTH ==========
+
+public class Main {
+    public static void main(String[] args) {
+        new B();      // prints A, then B (parent runs first)
+
+        Doc d = new Doc();
+        d.print();    // prints Printing
+        d.show();     // prints Showing
     }
 }
 ```
@@ -362,13 +502,23 @@ Default, parameterized and copy constructors; `this()` calls another constructor
 `Arrays.sort(a)`, `Arrays.binarySearch(a, key)`, `Arrays.toString(a)`. An array has a fixed size and can hold primitives; an ArrayList grows and holds objects only.
 
 ```java
-int[] a = {42, 7, 19, 3};
+import java.util.Arrays;
 
-Arrays.sort(a);
-// [3, 7, 19, 42]
+public class Main {
+    public static void main(String[] args) {
+        int[] a = {42, 7, 19, 3};
 
-System.out.println(Arrays.binarySearch(a, 19));
-// 2
+        // ========== 1. SORT ==========
+        // Puts the array in ascending order
+        Arrays.sort(a);
+        System.out.println(Arrays.toString(a));  // prints [3, 7, 19, 42]
+
+        // ========== 2. BINARY SEARCH ==========
+        // The array MUST be sorted first
+        // Returns the index, or a negative number if not found
+        System.out.println(Arrays.binarySearch(a, 19));  // prints 2
+    }
+}
 ```
 
 ### StringBuffer and StringBuilder program (8 marks, strong chance)
@@ -376,8 +526,28 @@ System.out.println(Arrays.binarySearch(a, 19));
 String is immutable; StringBuffer is mutable and synchronized; StringBuilder is mutable and fastest (not synchronized).
 
 ```java
-StringBuilder sb = new StringBuilder("Java");
-sb.append(" 17").reverse();
+public class Main {
+    public static void main(String[] args) {
+        // ========== 1. STRING (IMMUTABLE) ==========
+        // concat() makes a new String, s itself does not change
+        String s = "Java";
+        s.concat(" 17");
+        System.out.println(s);   // prints Java
+
+        // ========== 2. STRINGBUILDER (MUTABLE, FASTEST) ==========
+        // The same object changes, not synchronized
+        StringBuilder sb = new StringBuilder("Java");
+        sb.append(" 17");        // sb is now "Java 17"
+        sb.reverse();            // sb is now "71 avaJ"
+        System.out.println(sb);  // prints 71 avaJ
+
+        // ========== 3. STRINGBUFFER (MUTABLE, SYNCHRONIZED) ==========
+        // Same methods as StringBuilder, but thread-safe
+        StringBuffer sf = new StringBuffer("Java");
+        sf.append(" 17");
+        System.out.println(sf);  // prints Java 17
+    }
+}
 ```
 
 ### Primitive types and wrapper classes (7–15 marks, strong chance)
