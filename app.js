@@ -116,7 +116,9 @@ function search() {
 
 function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
-  $('theme').textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+  const label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+  $('theme').title = label;
+  $('theme').setAttribute('aria-label', label);
 }
 
 setTheme(document.documentElement.dataset.theme);
