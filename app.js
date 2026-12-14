@@ -122,7 +122,8 @@ $('toggle-all').addEventListener('click', () => {
 });
 content.addEventListener('toggle', syncToggle, true);
 
-fetch(encodeURIComponent(SOURCE))
+// no-cache: always check for a newer file, so edits show up as soon as they are deployed.
+fetch(encodeURIComponent(SOURCE), { cache: 'no-cache' })
   .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.text(); })
   .then((md) => {
     render(md);
