@@ -171,6 +171,220 @@ public class Main {
 }
 ```
 
+**The four pillars with one shop app** (sales, purchases and billing):
+
+#### Encapsulation: shop example
+
+```java
+// ENCAPSULATION = keep data private, allow changes only through methods
+
+class Product {
+    // private: nobody outside this class can change these directly
+    private String name;
+    private int stock;
+    private double price;
+
+    Product(String name, int stock, double price) {
+        this.name = name;
+        this.stock = stock;
+        this.price = price;
+    }
+
+    // getter: lets others READ the stock, not change it
+    public int getStock() {
+        return stock;
+    }
+
+    // SALE: stock goes down, only if there is enough
+    public void sell(int qty) {
+        if (qty <= stock) {
+            stock = stock - qty;
+            System.out.println("Sold " + qty + " " + name);
+        } else {
+            System.out.println("Not enough stock");
+        }
+    }
+
+    // PURCHASE: stock goes up
+    public void purchase(int qty) {
+        stock = stock + qty;
+        System.out.println("Bought " + qty + " " + name);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Product rice = new Product("Rice", 10, 50);
+
+        rice.sell(3);       // Sold 3 Rice
+        rice.sell(20);      // Not enough stock
+        rice.purchase(5);   // Bought 5 Rice
+        System.out.println("Stock: " + rice.getStock());  // Stock: 12
+
+        // rice.stock = -5;  // ERROR: stock is private, data is protected
+    }
+}
+
+// ========== OUTPUT ==========
+// Sold 3 Rice
+// Not enough stock
+// Bought 5 Rice
+// Stock: 12
+```
+
+#### Abstraction: shop example
+
+```java
+// ABSTRACTION = show WHAT it does, hide HOW it does it
+
+// The interface only says WHAT: "a bill can give a total"
+interface Billing {
+    double total(double price, int qty);
+}
+
+// The HOW (GST calculation) is hidden inside this class
+class GstBilling implements Billing {
+    public double total(double price, int qty) {
+        double amount = price * qty;
+        double gst = amount * 0.18;  // 18% GST
+        return amount + gst;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        // The shop only calls total(), it does not know about GST
+        Billing bill = new GstBilling();
+        System.out.println("Bill total: Rs." + bill.total(50, 2));
+    }
+}
+
+// ========== OUTPUT ==========
+// Bill total: Rs.118.0   (100 + 18% GST)
+```
+
+#### Inheritance: shop example
+
+```java
+// INHERITANCE = a child class reuses the code of a parent class
+
+// PARENT: what every sale and purchase has in common
+class Transaction {
+    String item;
+    int qty;
+    double price;
+
+    Transaction(String item, int qty, double price) {
+        this.item = item;
+        this.qty = qty;
+        this.price = price;
+    }
+
+    double amount() {
+        return qty * price;
+    }
+}
+
+// CHILD 1: gets item, qty, price and amount() for free
+class Sale extends Transaction {
+    Sale(String item, int qty, double price) {
+        super(item, qty, price);  // send the values to the parent
+    }
+
+    void show() {
+        System.out.println("Sale: " + qty + " " + item + " = Rs." + amount());
+    }
+}
+
+// CHILD 2: reuses the same parent code
+class Purchase extends Transaction {
+    Purchase(String item, int qty, double price) {
+        super(item, qty, price);
+    }
+
+    void show() {
+        System.out.println("Purchase: " + qty + " " + item + " = Rs." + amount());
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        new Sale("Rice", 2, 50).show();
+        new Purchase("Sugar", 10, 40).show();
+    }
+}
+
+// ========== OUTPUT ==========
+// Sale: 2 Rice = Rs.100.0
+// Purchase: 10 Sugar = Rs.400.0
+```
+
+#### Polymorphism: shop example
+
+```java
+// POLYMORPHISM = one name, many forms
+
+// ========== 1. COMPILE-TIME: OVERLOADING ==========
+// Same method name, different parameters
+
+class Bill {
+    // total without discount
+    double total(double price, int qty) {
+        return price * qty;
+    }
+
+    // total WITH discount -> OVERLOADED
+    double total(double price, int qty, double discount) {
+        return price * qty - discount;
+    }
+}
+
+// ========== 2. RUN-TIME: OVERRIDING ==========
+// Same method in parent and child, child version wins
+
+class Transaction {
+    void process() {
+        System.out.println("Processing transaction");
+    }
+}
+
+class Sale extends Transaction {
+    @Override
+    void process() {
+        System.out.println("Sale: stock goes down, money comes in");
+    }
+}
+
+class Purchase extends Transaction {
+    @Override
+    void process() {
+        System.out.println("Purchase: stock goes up, money goes out");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        // Overloading: picked by the arguments
+        Bill b = new Bill();
+        System.out.println(b.total(50, 2));      // 100.0
+        System.out.println(b.total(50, 2, 10));  // 90.0
+
+        // Overriding: picked by the actual object
+        Transaction t;
+        t = new Sale();
+        t.process();
+        t = new Purchase();
+        t.process();
+    }
+}
+
+// ========== OUTPUT ==========
+// 100.0
+// 90.0
+// Sale: stock goes down, money comes in
+// Purchase: stock goes up, money goes out
+```
+
 ### Access modifiers and packages (5 marks, strong chance)
 
 private (class only) < default (package) < protected (package + subclasses) < public (everywhere). Packages: `package p;` and `import p.*;`.
