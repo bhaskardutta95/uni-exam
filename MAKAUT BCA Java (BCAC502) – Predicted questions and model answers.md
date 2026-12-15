@@ -58,34 +58,76 @@ Answer 3 of 5 in the exam. Group C topics marked from 5 marks can also come up h
 **throws** is just a warning label on the method, telling the caller that this error may come out of it.
 
 ```java
-public class Main {
+import java.io.FileNotFoundException;  // checked exceptions need an import
 
-    // throws = a warning label on the method:
-    // "this method may throw an ArithmeticException"
+public class Vote {
+
+    // ========== 1. ArithmeticException (UNCHECKED) ==========
+    // We raise it ourselves with throw
     static void checkAge(int age) throws ArithmeticException {
         if (age < 18) {
-            // throw = we raise the error ourselves
-            throw new ArithmeticException("Not eligible to vote");
+            throw new ArithmeticException("Not eligible to vote !");
         }
         System.out.println("Eligible to vote");
     }
 
-    public static void main(String[] args) {
-        try {
-            checkAge(20);  // fine, prints Eligible to vote
-            checkAge(15);  // error is thrown, jumps to catch
-        } catch (ArithmeticException e) {
-            System.out.println("Error: " + e.getMessage());
-        } finally {
-            System.out.println("Done");  // always runs
+    // ========== 2. StringIndexOutOfBoundsException (UNCHECKED) ==========
+    // No throw needed: Java raises it by itself
+    // when we ask for charAt(0) of an empty name
+    static void checkName(String name) {
+        System.out.println("Name starts with " + name.charAt(0));
+    }
+
+    // ========== 3. FileNotFoundException (CHECKED) ==========
+    // Checked, so "throws" in the signature is COMPULSORY here
+    static void checkVoterId(int id) throws FileNotFoundException {
+        if (id == 0) {  // 0 means no voter ID card
+            throw new FileNotFoundException("Voter Id card not found !");
         }
+        System.out.println("Voter ID card found");
+    }
+
+    // ========== TRY, CATCH, FINALLY ==========
+    static void vote(int age, String name, int id) {
+        try {
+            checkAge(age);
+            checkName(name);
+            checkVoterId(id);
+            System.out.println("You can vote");
+        } catch (ArithmeticException e) {
+            System.out.println("Age error: " + e.getMessage());
+        } catch (StringIndexOutOfBoundsException e) {
+            System.out.println("Name error: name is empty");
+        } catch (FileNotFoundException e) {
+            System.out.println("ID error: " + e.getMessage());
+        } finally {
+            System.out.println("--- check finished ---");  // always runs
+        }
+    }
+
+    public static void main(String[] args) {
+        vote(20, "Amit", 101);  // everything is fine
+        vote(15, "Riya", 102);  // age error
+        vote(25, "", 103);      // name error
+        vote(30, "Rahul", 0);   // voter ID error
     }
 }
 
 // ========== OUTPUT ==========
 // Eligible to vote
-// Error: Not eligible to vote
-// Done
+// Name starts with A
+// Voter ID card found
+// You can vote
+// --- check finished ---
+// Age error: Not eligible to vote !
+// --- check finished ---
+// Eligible to vote
+// Name error: name is empty
+// --- check finished ---
+// Eligible to vote
+// Name starts with R
+// ID error: Voter Id card not found !
+// --- check finished ---
 ```
 
 ### OOP concepts, procedural vs OOP, Student class program (5 marks, most likely)
