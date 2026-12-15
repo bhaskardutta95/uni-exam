@@ -53,41 +53,38 @@ Answer 3 of 5 in the exam. Group C topics marked from 5 marks can also come up h
 - **throw** throws one exception inside a method; **throws** declares exceptions in the method signature.
 - final = keyword, finally = block, finalize() = called by the garbage collector.
 
-```java
-// ArithmeticException is a PREDEFINED exception in java.lang
-// (no import needed). It is UNCHECKED: a RuntimeException.
+**throw in simple terms:** Java raises some errors on its own, like dividing by zero. `throw` lets you raise an error yourself when you spot a problem, like someone under 18 trying to vote. It works like a referee's whistle: the program stops at that line and jumps straight to `catch`.
 
+**throws** is just a warning label on the method, telling the caller that this error may come out of it.
+
+```java
 public class Main {
 
-    // ========== 1. THROWS and THROW ==========
-    // throws -> in the method signature, warns the caller
-    static int divide(int a, int b) throws ArithmeticException {
-        if (b == 0)
-            // throw -> inside the method, actually throws it
-            throw new ArithmeticException("Cannot divide by zero");
-        return a / b;
+    // throws = a warning label on the method:
+    // "this method may throw an ArithmeticException"
+    static void checkAge(int age) throws ArithmeticException {
+        if (age < 18) {
+            // throw = we raise the error ourselves
+            throw new ArithmeticException("Not eligible to vote");
+        }
+        System.out.println("Eligible to vote");
     }
 
-    // ========== 2. TRY, CATCH, FINALLY ==========
     public static void main(String[] args) {
         try {
-            // risky code
-            System.out.println("Result: " + divide(10, 2));  // prints Result: 5
-            System.out.println("Result: " + divide(10, 0));  // throws, jumps to catch
-            System.out.println("Never printed");             // skipped
+            checkAge(20);  // fine, prints Eligible to vote
+            checkAge(15);  // error is thrown, jumps to catch
         } catch (ArithmeticException e) {
-            // handler: runs only if the exception happens
-            System.out.println("Error: " + e.getMessage());  // prints the message
+            System.out.println("Error: " + e.getMessage());
         } finally {
-            // always runs, with or without an exception
-            System.out.println("Done");                      // prints Done
+            System.out.println("Done");  // always runs
         }
     }
 }
 
 // ========== OUTPUT ==========
-// Result: 5
-// Error: Cannot divide by zero
+// Eligible to vote
+// Error: Not eligible to vote
 // Done
 ```
 
