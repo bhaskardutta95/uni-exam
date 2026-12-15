@@ -71,11 +71,11 @@ public class Vote {
         System.out.println("Eligible to vote");
     }
 
-    // ========== 2. StringIndexOutOfBoundsException (UNCHECKED) ==========
+    // ========== 2. NullPointerException (UNCHECKED) ==========
     // No throw needed: Java raises it by itself
-    // when we ask for charAt(0) of an empty name
+    // when we call a method on a null name
     static void checkName(String name) {
-        System.out.println("Name starts with " + name.charAt(0));
+        System.out.println("Name: " + name.toUpperCase());
     }
 
     // ========== 3. FileNotFoundException (CHECKED) ==========
@@ -96,8 +96,8 @@ public class Vote {
             System.out.println("You can vote");
         } catch (ArithmeticException e) {
             System.out.println("Age error: " + e.getMessage());
-        } catch (StringIndexOutOfBoundsException e) {
-            System.out.println("Name error: name is empty");
+        } catch (NullPointerException e) {
+            System.out.println("Name error: name is missing (null)");
         } catch (FileNotFoundException e) {
             System.out.println("ID error: " + e.getMessage());
         } finally {
@@ -108,24 +108,24 @@ public class Vote {
     public static void main(String[] args) {
         vote(20, "Amit", 101);  // everything is fine
         vote(15, "Riya", 102);  // age error
-        vote(25, "", 103);      // name error
+        vote(25, null, 103);    // name error
         vote(30, "Rahul", 0);   // voter ID error
     }
 }
 
 // ========== OUTPUT ==========
 // Eligible to vote
-// Name starts with A
+// Name: AMIT
 // Voter ID card found
 // You can vote
 // --- check finished ---
 // Age error: Not eligible to vote !
 // --- check finished ---
 // Eligible to vote
-// Name error: name is empty
+// Name error: name is missing (null)
 // --- check finished ---
 // Eligible to vote
-// Name starts with R
+// Name: RAHUL
 // ID error: Voter Id card not found !
 // --- check finished ---
 ```
