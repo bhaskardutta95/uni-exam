@@ -54,36 +54,41 @@ Answer 3 of 5 in the exam. Group C topics marked from 5 marks can also come up h
 - final = keyword, finally = block, finalize() = called by the garbage collector.
 
 ```java
-// ========== 1. CUSTOM EXCEPTION ==========
-// Extends Exception, so it is a CHECKED exception
-
-class InvalidAgeException extends Exception {
-    InvalidAgeException(String m) {
-        super(m);  // pass the message to the parent class
-    }
-}
+// ArithmeticException is a PREDEFINED exception in java.lang
+// (no import needed). It is UNCHECKED: a RuntimeException.
 
 public class Main {
 
-    // ========== 2. THROWS and THROW ==========
+    // ========== 1. THROWS and THROW ==========
     // throws -> in the method signature, warns the caller
-    static void check(int age) throws InvalidAgeException {
-        if (age < 0)
+    static int divide(int a, int b) throws ArithmeticException {
+        if (b == 0)
             // throw -> inside the method, actually throws it
-            throw new InvalidAgeException("Negative age");
+            throw new ArithmeticException("Cannot divide by zero");
+        return a / b;
     }
 
-    // ========== 3. TRY, CATCH, FINALLY ==========
+    // ========== 2. TRY, CATCH, FINALLY ==========
     public static void main(String[] args) {
         try {
-            check(-5);                           // risky code
-        } catch (InvalidAgeException e) {
-            System.out.println(e.getMessage());  // prints Negative age
+            // risky code
+            System.out.println("Result: " + divide(10, 2));  // prints Result: 5
+            System.out.println("Result: " + divide(10, 0));  // throws, jumps to catch
+            System.out.println("Never printed");             // skipped
+        } catch (ArithmeticException e) {
+            // handler: runs only if the exception happens
+            System.out.println("Error: " + e.getMessage());  // prints the message
         } finally {
-            System.out.println("Done");          // always runs, prints Done
+            // always runs, with or without an exception
+            System.out.println("Done");                      // prints Done
         }
     }
 }
+
+// ========== OUTPUT ==========
+// Result: 5
+// Error: Cannot divide by zero
+// Done
 ```
 
 ### OOP concepts, procedural vs OOP, Student class program (5 marks, most likely)
